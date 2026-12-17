@@ -47,6 +47,15 @@ A config that the tool does not accept counts as a **build failure** (see
 [RULES.md §13](../RULES.md#13-build-integrity)). Run the full integration test
 after the boilerplate or the source files of the project are there.
 
+## EditorConfig and Markdown line length
+
+When `.editorconfig` sets `max_line_length = 80`, do not add `max_line_length =
+off` for Markdown paths (such as `docs/tasks/**`, `docs/records/tasks/**`,
+`docs/THIRD-PARTY-NOTICES.md`, `docs/skills/*/references/**`, or
+`docs/records/bootstrap/**`). Reserve `max_line_length = off` for
+`*.{yaml,yml,json}` and license text copied with no changes. Keep generated and
+project Markdown lines to 80 columns or fewer.
+
 ## Copyright
 
 If the config format has comments (YAML, TOML, `.clang-format`, `.clang-tidy`,

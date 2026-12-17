@@ -2,9 +2,9 @@
 name: state-management
 description: >
   Procedures to update the state documents of the project: TASKS.md,
-  DECISIONS.md, and THIRD-PARTY-NOTICES.md. Use this skill before each commit.
-  Use it also when you complete a task or make a decision. Use it also when you
-  add a third-party file or dependency.
+  DECISIONS.md, and THIRD-PARTY-NOTICES.md, plus optional task plan files. Use
+  this skill before each commit. Use it also when you complete a task or make a
+  decision. Use it also when you add a third-party file or dependency.
 ---
 
 # State Management
@@ -17,6 +17,41 @@ format (`YYYY-MM-DD`).
 - **Add a task** in its `<!-- [CAT] ... -->` group: `- [ ] <type>:
   <description>`
 - **Complete a task:** `- [x] COMPLETE YYYY-MM-DD <type>: <description>`
+
+### Task plan files
+
+Keep task entries in `docs/TASKS.md` short. When a task has a detailed plan,
+external feedback, investigation notes, or a checklist, make an optional task
+plan file:
+
+- **Location and name:** Put the file at `docs/tasks/<TASK_ID>.md` (for example
+  `docs/tasks/TSK_0029.md`). When the project uses a `docs/records/`
+  traceability layout (with `docs/records/TASKS.md` and archived
+  `docs/records/HISTORY.md`), put the file at `docs/records/tasks/<TSK_ID>.md`
+  with the assigned `TSK_` identifier style (`id.style` / `id.digits`).
+- **YAML frontmatter:** Start each task plan file with a frontmatter block:
+
+  ```yaml
+  ---
+  id: TSK_0029
+  status: open
+  created: 2026-12-18
+  updated: 2026-12-18
+  ---
+  ```
+
+  - Allowed `status` values: `open`, `in_progress`, `done`, `cancelled`.
+  - Dates (`created`, `updated`) use ISO format (`YYYY-MM-DD`).
+- **Single source of truth:** `docs/TASKS.md` (or `docs/records/TASKS.md` and
+  archived `docs/records/HISTORY.md`) stays the primary task record. When a task
+  changes status or moves to `HISTORY.md`, update `status` and `updated` in the
+  related task plan file.
+- **Format and checks:** Write task plan files in standard Markdown with 80
+  columns or fewer and obey project prose rules. Keep them subject to the usual
+  documentation and STE checks by default (put raw external feedback or logs in
+  fenced code blocks, or use narrow `ste: ignore` comments when necessary). The
+  three scaffolding headings (`Purpose`, `Structure`, `Formatting Rules`) are
+  not necessary. In Sphinx builds, keep task plan files out of the toctree.
 
 ## CHANGELOG.md
 
@@ -59,7 +94,8 @@ defaults, and missing tools.
 
 ## Before each commit
 
-1. Update TASKS.md.
+1. Update TASKS.md, and update `status` and `updated` in a related task plan
+   file if one is there.
 2. Add a CHANGELOG.md entry in `## [Unreleased]` for an important change (see
    the [keepachangelog skill](../keepachangelog/SKILL.md)).
 3. Add an ADR if you made a decision.

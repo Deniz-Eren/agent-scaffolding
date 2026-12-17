@@ -23,6 +23,59 @@ newest first (git log order).
 
 <!-- [CAT] Documentation -->
 
+## ADR-27 (2026-12-18): Task Plan Files and 80-Column Markdown Templates
+
+### Context
+
+Summary task entries in `docs/TASKS.md` (and `docs/records/TASKS.md` or
+`docs/records/HISTORY.md` in traceability layouts) stay short. Tasks with
+detailed plans, external feedback, investigation notes, or checklists had no
+standard location or metadata format. Also, Markdown templates in `assets/repo/`
+had lines longer than 80 columns. Those long lines caused 80-column text checks
+to fail in target projects and led agents to disable `max_line_length` for
+Markdown paths in `.editorconfig`.
+
+### Decision
+
+- Document optional task plan files at `docs/tasks/<TASK_ID>.md` by default, and
+  at `docs/records/tasks/<TSK_ID>.md` when a `docs/records/` traceability layout
+  (with `TASKS.md` and `HISTORY.md`) is active.
+- Require YAML frontmatter (`id`, `status`, `created`, `updated`) with allowed
+  status values (`open`, `in_progress`, `done`, `cancelled`) and ISO dates
+  (`YYYY-MM-DD`). Keep `TASKS.md` (and archived `HISTORY.md` if it is there) as
+  the single source of truth. Update `status` and `updated` in the related task
+  plan file when a task changes status.
+- Keep task plan files subject to the usual documentation, 80-column line
+  length, and STE checks by default. Do not skip them in `exclude_paths`. Put
+  raw external feedback or logs in fenced code blocks, or use narrow `ste:
+  ignore` comments when necessary. Exclude task plan files from the three
+  scaffolding headings (`Purpose`, `Structure`, `Formatting Rules`) and Sphinx
+  toctrees.
+- Wrap all Markdown templates in `assets/repo/` to 80 columns with greedy prose
+  packing. Prohibit `max_line_length = off` for Markdown paths in
+  `.editorconfig` across `RULES.md`, `CONVENTIONS.md`, `tool-configs.md`, and
+  `VERIFICATION.md`. Reserve `max_line_length = off` for `*.{yaml,yml,json}` and
+  license text copied with no changes.
+
+### Alternatives
+
+- Exclude task plan files from STE checks through `exclude_paths` or a separate
+  `ste_exclude_paths` list (weakens prose checks on agent-authored plans even
+  though `ste_check.py` already skips YAML frontmatter and fenced code blocks)
+- Use only `docs/records/tasks/<TSK_ID>.md` everywhere (does not match
+  standalone `agent-scaffolding` projects that keep state documents in `docs/`)
+- Add an `assets/repo/editorconfig` template to `agent-scaffolding` (conflicts
+  with `.editorconfig` templates that companion skills such as
+  `docs-traceability-setup` manage)
+
+### Consequences
+
+- Target projects have a consistent path, YAML frontmatter format, and update
+  procedure for detailed task plans in standalone and `docs/records/` layouts.
+- Generated Markdown files from `assets/repo/` obey 80-column limits and greedy
+  prose packing without disabling `max_line_length` for Markdown paths in
+  `.editorconfig`.
+
 ## ADR-26 (2026-11-28): Record Third-Party Licenses as Short Summaries
 
 ### Context

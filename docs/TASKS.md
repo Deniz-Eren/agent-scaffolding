@@ -74,6 +74,8 @@ category.
   hooks (ADR-25)
 - [x] COMPLETE 2026-11-28 refactor: write short license summaries with no full
   license text blocks in THIRD-PARTY-NOTICES.md and related docs (ADR-26)
+- [x] COMPLETE 2026-12-18 feat: add task plan file convention and wrap Markdown
+  templates to 80 columns (ADR-27)
 - [ ] Add documents for the development workflow
 - [ ] Do a test of the skill with an agent platform
 

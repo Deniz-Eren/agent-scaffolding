@@ -105,5 +105,7 @@ find into the report at the end:
   built and the smoke test is correct)
 - [ ] The build, the tests, and the format check are correct (if they are
   configured)
+- [ ] If `.editorconfig` is there, it does not set `max_line_length = off` for
+  Markdown paths, and generated Markdown lines stay to 80 columns or fewer
 - [ ] Apply mode only: the skill did not overwrite a file without approval, and
   it kept the content of the user

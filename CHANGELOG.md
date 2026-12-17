@@ -22,6 +22,11 @@ read this file when they upgrade a project in apply mode.
 
 ### Added
 
+- Optional task plan file convention (`docs/tasks/<TASK_ID>.md`, or
+  `docs/records/tasks/<TSK_ID>.md` in a `docs/records/` traceability layout)
+  with YAML frontmatter (`id`, `status`, `created`, `updated`) kept up to date
+  with `TASKS.md` and `HISTORY.md` (ADR-27). Task plan files stay subject to the
+  usual 80-column Markdown and STE checks by default.
 - Check-before-install behavior (`--check` and skip when installed) in
   `scripts/install-git-hooks.sh` and one-time install instructions in `AGENTS.md`
   (ADR-25). Agents must also specialize `pre-commit` across all documents and
@@ -34,6 +39,10 @@ read this file when they upgrade a project in apply mode.
 
 ### Changed
 
+- Wrapped all Markdown templates in `assets/repo/` to 80 columns with greedy
+  prose packing (ADR-27). Added the rule against `max_line_length = off` for
+  Markdown paths in `.editorconfig` across `RULES.md`, `CONVENTIONS.md`,
+  `tool-configs.md`, and `VERIFICATION.md`.
 - `assets/repo/docs/THIRD-PARTY-NOTICES.md`, `docs/THIRD-PARTY-NOTICES.md`,
   `references/SPEC-NOTICES.md`, the `state-management` skill, `RULES.md`, and
   `BOOTSTRAP.md` use short license summaries with no full license text blocks

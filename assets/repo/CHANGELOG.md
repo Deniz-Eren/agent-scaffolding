@@ -1,11 +1,15 @@
 ## Purpose
 
-Record the important changes of {{PROJECT_NAME}}. The format follows [Keep a Changelog](https://keepachangelog.com).
+Record the important changes of {{PROJECT_NAME}}. The format follows [Keep a
+Changelog](https://keepachangelog.com).
 
 ## Structure
 
-- The `## [Unreleased]` section is at the top. Below it, the releases are newest first (git log order).
-- Category headings of level 3 in each section: `### Added`, `### Changed`, `### Deprecated`, `### Removed`, `### Fixed`, and `### Security`. Put a heading into the file only when the section has content for it.
+- The `## [Unreleased]` section is at the top. Below it, the releases are newest
+  first (git log order).
+- Category headings of level 3 in each section: `### Added`, `### Changed`, `###
+  Deprecated`, `### Removed`, `### Fixed`, and `### Security`. Put a heading
+  into the file only when the section has content for it.
 
 ## Formatting Rules
 
@@ -17,4 +21,5 @@ Record the important changes of {{PROJECT_NAME}}. The format follows [Keep a Cha
 
 ### Added
 
-- Scaffolding with the agent-scaffolding agent skill {{SKILL_VERSION}}. The configuration is in `.agent-scaffolding.yml`.
+- Scaffolding with the agent-scaffolding agent skill {{SKILL_VERSION}}. The
+  configuration is in `.agent-scaffolding.yml`.

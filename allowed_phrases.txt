@@ -66,4 +66,8 @@ Predict → Act → Verify
 commit-msg
 git hook
 git hooks
+task plan
+task plans
+task plan file
+task plan files
 

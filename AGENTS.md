@@ -101,8 +101,8 @@ Assisted-by: <AgentName>:<Model> [+ <Tool> ...]
 Run `scripts/install-git-hooks.sh` one time on each repository instance to
 install the `pre-commit` and `commit-msg` hooks. Check that the hooks are not
 installed before you install them (`scripts/install-git-hooks.sh --check`). Do
-not bypass the hooks with `--no-verify`. For the full procedure, see the
-[git skill](docs/skills/git/SKILL.md).
+not bypass the hooks with `--no-verify`. For the full procedure, see the [git
+skill](docs/skills/git/SKILL.md).
 
 ---
 
@@ -121,7 +121,8 @@ Before each commit, verify:
 - [ ] `scripts/verify.sh .` reports no FAIL
 - [ ] You updated `CHANGELOG.md` and `metadata.version` for changes to the
   behavior of the skill
-- [ ] You updated `docs/TASKS.md` (`[x] COMPLETE YYYY-MM-DD`)
+- [ ] You updated `docs/TASKS.md` (`[x] COMPLETE YYYY-MM-DD`) and a related task
+  plan file if one is there
 - [ ] `CHANGELOG.md` has an entry in `## [Unreleased]` for the change
 - [ ] `docs/DECISIONS.md` has an ADR for each new decision
 - [ ] `docs/THIRD-PARTY-NOTICES.md` has attribution for each new third-party

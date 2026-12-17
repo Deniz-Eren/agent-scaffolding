@@ -22,6 +22,9 @@ document purposes, and copyright headers.
 
 - **Scaffolding documents in `docs/`:** UPPERCASE. One word or a hyphenated
   name. Examples: `TASKS.md`, `THIRD-PARTY-NOTICES.md`.
+- **Task plan files (optional):** `docs/tasks/<TASK_ID>.md`, or
+  `docs/records/tasks/<TSK_ID>.md` when a `docs/records/` traceability layout is
+  active. Example: `docs/tasks/TSK_0029.md`.
 - **Other documents:** A clear name. Example: `user-guide.md`.
 - **Skills:** `docs/skills/<lowercase-name>/SKILL.md`. The directory name is the
   same as the frontmatter `name`. Example: `docs/skills/git/SKILL.md`.
@@ -38,8 +41,9 @@ document purposes, and copyright headers.
 
 ## Document Formatting
 
-- All markdown files that the skill makes in `docs/` (but not in `docs/skills/`
-  or `docs/agents/`) start with these three headings, in this sequence:
+- All markdown files that the skill makes in `docs/` (but not in `docs/skills/`,
+  `docs/agents/`, `docs/tasks/`, or `docs/records/tasks/`) start with these
+  three headings, in this sequence:
 
   ```
   ## Purpose
@@ -47,6 +51,10 @@ document purposes, and copyright headers.
   ## Formatting Rules
   ```
 
+- Keep Markdown lines to 80 columns or fewer, including generated templates in
+  `assets/repo/`. Do not set `max_line_length = off` for Markdown paths in
+  `.editorconfig` (reserve it for `*.{yaml,yml,json}` and license text copied
+  with no changes).
 - Do not put markdown links in backticks.
 - Procedures are only in skill files. Other documents link to them.
 
@@ -56,7 +64,7 @@ document purposes, and copyright headers.
 |---|---|---|
 | `ARCHITECTURE.md` | Current structure and components | Decisions or causes |
 | `DECISIONS.md` | ADRs (dated, append-only) | The current structure |
-| `TASKS.md` | Tasks with their status | General information |
+| `TASKS.md` | Short tasks (plans in `docs/tasks/`) | General information |
 | `CHANGELOG.md` (root) | Important changes by version | Current architecture |
 | `VISION.md` | The mission and principles | Tasks |
 | `CONVENTIONS.md` | Names, formatting, and copyright rules | Decisions |

@@ -161,8 +161,9 @@ this only with approval.
 ## 7. Document headers
 
 All markdown files that the skill generates in `docs/` (but not in
-`docs/skills/` or `docs/agents/`) start with these three headings, in this
-sequence. An H1 title and a short introduction can come before them:
+`docs/skills/`, `docs/agents/`, `docs/tasks/`, or `docs/records/tasks/`) start
+with these three headings, in this sequence. An H1 title and a short
+introduction can come before them:
 
 ```
 ## Purpose
@@ -170,12 +171,19 @@ sequence. An H1 title and a short introduction can come before them:
 ## Formatting Rules
 ```
 
-- This rule does not apply to IMMUTABLE documents and to the documents that the
-  project had before. The skill copies them with no changes.
+- This rule does not apply to IMMUTABLE documents, optional task plan files, and
+  the documents that the project had before. The skill copies pre-existing
+  documents with no changes.
 - Each heading is there one time only, at the top of the file. To document the
   header format itself, put it in a fenced code block.
 - If a section in the body has one of these names, give it a different name. For
   example, use `## Mission` in VISION.md and `## Goals` in other files.
+- Keep Markdown lines to 80 columns or fewer across all generated templates and
+  project documents. Do not set `max_line_length = off` for Markdown paths in
+  `.editorconfig` (such as `docs/tasks/**`, `docs/records/tasks/**`,
+  `docs/THIRD-PARTY-NOTICES.md`, `docs/skills/*/references/**`, or
+  `docs/records/bootstrap/**`). Reserve `max_line_length = off` for machine
+  formats (`*.{yaml,yml,json}`) and license text copied with no changes.
 - [scripts/verify.sh](../scripts/verify.sh) checks these headings and does not
   look at fenced code blocks.
 
@@ -188,6 +196,9 @@ as a link. Use plain links: `[x](y)`. Backticks are only for code spans.
 
 - **Scaffolding documents in `docs/`:** UPPERCASE. One word or a hyphenated
   name. No space characters. Examples: `TASKS.md`, `THIRD-PARTY-NOTICES.md`.
+- **Task plan files (optional):** `docs/tasks/<TASK_ID>.md`, or
+  `docs/records/tasks/<TSK_ID>.md` when a `docs/records/` traceability layout is
+  active. Example: `docs/tasks/TSK_0029.md`.
 - **Other documents in `docs/`:** No rule for capital letters and small letters.
   Example: `user-guide.md`.
 - **Skills:** `docs/skills/<lowercase-name>/SKILL.md`. The directory name is the
@@ -211,8 +222,13 @@ change, and record an ADR.
 - **`docs/DECISIONS.md`:** Contains ADRs (`Context`, `Decision`, `Alternatives`,
   `Consequences`), dated, append-only. Must NOT contain descriptions of the
   current architecture.
-- **`docs/TASKS.md`:** Contains tasks. Complete tasks have the mark `[x]
-  COMPLETE YYYY-MM-DD`. Must NOT contain general information.
+- **`docs/TASKS.md`:** Contains short task entries. Complete tasks have the mark
+  `[x] COMPLETE YYYY-MM-DD`. Must NOT contain general information. Optional
+  detailed task plans live in `docs/tasks/<TASK_ID>.md` (or
+  `docs/records/tasks/<TSK_ID>.md` in a `docs/records/` traceability layout)
+  with YAML frontmatter kept up to date with `TASKS.md` (and `HISTORY.md` when
+  archived). See the `state-management` skill for the frontmatter fields and
+  status values.
 - **`CHANGELOG.md` (root):** Contains the important changes, in groups by
   version. Must NOT contain descriptions of the current architecture.
 - **`docs/VISION.md`:** Contains mission and guiding principles. Must NOT
